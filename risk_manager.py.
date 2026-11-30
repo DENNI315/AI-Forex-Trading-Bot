@@ -1,0 +1,26 @@
+def check_trade_risk(config, daily_loss, trades_today):
+    if daily_loss >= config["max_daily_loss"]:
+        return False, "Daily loss limit reached"
+
+    if trades_today >= config["max_trades_per_day"]:
+        return False, "Maximum trades reached"
+
+    if config["risk_per_trade"] > 0.5:
+        return False, "Risk per trade too high"
+
+    return True, "Risk checks passed"
+
+
+def calculate_risk_amount(balance, risk_percent):
+    return balance * (risk_percent / 100)
+
+
+def trading_allowed(config, daily_loss, trades_today):
+    allowed, message = check_trade_risk(
+        config,
+        daily_loss,
+        trades_today
+    )
+
+    print(message)
+    return allowed
